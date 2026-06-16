@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "8284343748",
+    "project_id": "schedule-app-e11c7",
+    "storage_bucket": "schedule-app-e11c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:8284343748:android:6a48ee07b841dc44c2a891",
+        "android_client_info": {
+          "package_name": "com.paing_soe_hein.scheduleapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "8284343748-u9k9aiqlte5t9r5vg2dq5n742qqqrorf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5jJb5Sjz-b_gsjRPLHg3HrcD1-9QJjlc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "8284343748-u9k9aiqlte5t9r5vg2dq5n742qqqrorf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
