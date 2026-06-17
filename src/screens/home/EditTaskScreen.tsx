@@ -35,6 +35,8 @@ export default function EditTaskScreen() {
   const [date, setDate] = useState(() => {
     return task.date ? new Date(task.date) : new Date();
   });
+  const [showTimePicker, setShowTimePicker] = useState(false);
+  const isAndroid = Platform.OS === "android";
 
   const [time, setTime] = useState(() => {
     const [hours, minutes] = task.time.split(":");
@@ -46,7 +48,7 @@ export default function EditTaskScreen() {
 
     return d;
   });
-  const next7Days = Array.from({ length: 7 }, (_, index) => {
+  const nextMonth = Array.from({ length: 30 }, (_, index) => {
     const d = new Date();
 
     d.setDate(d.getDate() + index);
@@ -100,39 +102,6 @@ export default function EditTaskScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.header}>
-          <View
-            style={[
-              styles.iconContainer,
-              { backgroundColor: colors.background },
-            ]}
-          >
-            <Ionicons name="create-outline" size={30} color={colors.primary} />
-          </View>
-
-          <Text
-            style={[
-              styles.title,
-              {
-                color: colors.text,
-              },
-            ]}
-          >
-            Edit Task
-          </Text>
-
-          <Text
-            style={[
-              styles.subtitle,
-              {
-                color: colors.secondaryText,
-              },
-            ]}
-          >
-            Update your task details
-          </Text>
-        </View>
-
         <View
           style={[
             styles.card,
@@ -203,7 +172,7 @@ export default function EditTaskScreen() {
           </View>
 
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {next7Days.map((d) => {
+            {nextMonth.map((d) => {
               const isSelected = d.toDateString() === date.toDateString();
 
               return (
@@ -244,14 +213,7 @@ export default function EditTaskScreen() {
             })}
           </ScrollView>
         </View>
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: colors.card,
-            },
-          ]}
-        >
+        <View>
           <Text
             style={[
               styles.label,
@@ -260,19 +222,42 @@ export default function EditTaskScreen() {
               },
             ]}
           >
-            Time
+            Select Time
           </Text>
-          <DateTimePicker
-            value={time}
-            mode="time"
-            display="spinner"
-            textColor={colors.primary}
-            onChange={(event, selectedTime) => {
-              if (selectedTime) {
-                setTime(selectedTime);
-              }
-            }}
-          />
+          {isAndroid && (
+            <TouchableOpacity
+              style={{
+                backgroundColor: colors.card,
+                padding: 10,
+                borderRadius: 10,
+                marginBottom: 10,
+              }}
+              onPress={() => setShowTimePicker(true)}
+            >
+              <Text style={{ color: colors.text }}>
+                {time.toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {showTimePicker ||
+            (!isAndroid && (
+              <DateTimePicker
+                value={time}
+                mode="time"
+                is24Hour={true}
+                display="spinner"
+                onChange={(event, selectedTime) => {
+                  setShowTimePicker(false);
+
+                  if (selectedTime) {
+                    setTime(selectedTime);
+                  }
+                }}
+              />
+            ))}
         </View>
         <TouchableOpacity
           style={[

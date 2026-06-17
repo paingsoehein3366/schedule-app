@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Switch,
   ScrollView,
+  Platform,
 } from "react-native";
 
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -25,7 +26,9 @@ export default function AddTaskScreen() {
 
   const [reminder, setReminder] = useState(true);
   const [title, setTitle] = useState("");
-  const next7Days = Array.from({ length: 7 }, (_, index) => {
+  const [showTimePicker, setShowTimePicker] = useState(false);
+  const isAndroid = Platform.OS === "android";
+  const nextMonth = Array.from({ length: 30 }, (_, index) => {
     const d = new Date();
 
     d.setDate(d.getDate() + index);
@@ -143,7 +146,7 @@ export default function AddTaskScreen() {
             marginBottom: 20,
           }}
         >
-          {next7Days.map((d) => {
+          {nextMonth.map((d) => {
             const isSelected = d.toDateString() === date.toDateString();
 
             return (
@@ -189,20 +192,41 @@ export default function AddTaskScreen() {
               },
             ]}
           >
-            Time
+            Select Time
           </Text>
+          {isAndroid && (
+            <TouchableOpacity
+              style={{
+                backgroundColor: colors.card,
+                padding: 10,
+                borderRadius: 10,
+              }}
+              onPress={() => setShowTimePicker(true)}
+            >
+              <Text style={{ color: colors.text }}>
+                {time.toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {showTimePicker ||
+            (!isAndroid && (
+              <DateTimePicker
+                value={time}
+                mode="time"
+                is24Hour={true}
+                display={"spinner"}
+                onChange={(event, selectedTime) => {
+                  setShowTimePicker(false);
 
-          <DateTimePicker
-            value={time}
-            mode="time"
-            display="spinner"
-            textColor={colors.primary}
-            onChange={(event, selectedTime) => {
-              if (selectedTime) {
-                setTime(selectedTime);
-              }
-            }}
-          />
+                  if (selectedTime) {
+                    setTime(selectedTime);
+                  }
+                }}
+              />
+            ))}
         </View>
 
         <View

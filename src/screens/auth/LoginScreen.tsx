@@ -22,9 +22,13 @@ import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import { login } from "../../services/auth.service";
 import { useGoogleAuth } from "./google-auth.service";
 import { useTheme } from "../../context/ThemeContext";
+import { getFirebaseErrorMessage } from "../../constants";
 
 export default function LoginScreen({ navigation }: any) {
   const { colors } = useTheme();
+  const isValidEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [password, setPassword] = useState("");
@@ -39,10 +43,16 @@ export default function LoginScreen({ navigation }: any) {
 
         return;
       }
+      if (!isValidEmail(email)) {
+        Alert.alert("Validation", "Please enter a valid email address");
+        return;
+      }
       setLoading(true);
       await login(email, password);
     } catch (error: any) {
-      Alert.alert("Login Failed", error.message);
+      Alert.alert("Login Failed", getFirebaseErrorMessage(error));
+    } finally {
+      setLoading(false);
     }
   };
 

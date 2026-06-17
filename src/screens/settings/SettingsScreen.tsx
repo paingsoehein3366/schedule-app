@@ -250,11 +250,15 @@ export default function SettingsScreen() {
         <View style={styles.card}>
           <SettingItem
             icon="information-circle-outline"
-            iconColor="#6366F1"
+            iconColor={colors.primary}
             title="About"
             subtitle="Version 1.0.0"
             right={
-              <Ionicons name="chevron-forward" size={20} color="#9CA3AF" />
+              <Ionicons
+                name="chevron-forward"
+                size={20}
+                color={colors.secondaryText}
+              />
             }
           />
 
@@ -345,7 +349,6 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 20,
     marginBottom: 20,
-    elevation: 2,
   },
 
   settingItem: {

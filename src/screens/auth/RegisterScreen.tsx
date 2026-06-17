@@ -22,6 +22,7 @@ import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import { register } from "../../services/auth.service";
 import { useGoogleAuth } from "./google-auth.service";
 import { useTheme } from "../../context/ThemeContext";
+import { getFirebaseErrorMessage } from "../../constants";
 
 export default function RegisterScreen({ navigation }: any) {
   const { colors, darkMode } = useTheme();
@@ -35,11 +36,18 @@ export default function RegisterScreen({ navigation }: any) {
 
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const { signIn } = useGoogleAuth();
+  const isValidEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
   const handleRegister = async () => {
     try {
       if (!fullName.trim() || !email.trim() || !password.trim()) {
         Alert.alert("Validation", "Please fill all fields");
 
+        return;
+      }
+      if (!isValidEmail(email)) {
+        Alert.alert("Validation", "Please enter a valid email address");
         return;
       }
 
@@ -59,7 +67,7 @@ export default function RegisterScreen({ navigation }: any) {
 
       Alert.alert("Success", "Account Created");
     } catch (error: any) {
-      Alert.alert("Register Failed", error.message);
+      Alert.alert("Register Failed", getFirebaseErrorMessage(error));
     }
   };
 
